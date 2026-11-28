@@ -1,0 +1,147 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/fluxcd-community/flux2-schemas/main/helmrelease-helm-v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: &app talemate
+spec:
+  interval: 30m
+  chartRef:
+    kind: OCIRepository
+    name: app-template
+  install:
+    remediation:
+      retries: -1
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      retries: 3
+  values:
+    controllers:
+      talemate:
+        annotations:
+          reloader.stakater.com/auto: "true"
+        replicas: 1
+        strategy: Recreate
+        initContainers:
+          seed:
+            image:
+              repository: ghcr.io/vegu-ai/talemate
+              tag: 0.40.1
+            command: [ "/bin/sh", "-c" ]
+            args:
+              - |
+                set -e
+                if [ ! -f /data/config.yaml ]; then
+                  if [ -f /app/config.yaml ]; then
+                    cp /app/config.yaml /data/config.yaml
+                  elif [ -f /app/config.example.yaml ]; then
+                    cp /app/config.example.yaml /data/config.yaml
+                  fi
+                fi
+                for d in secrets pi scenes templates chroma tts; do
+                  if [ ! -e /data/$d ]; then
+                    if [ -e /app/$d ]; then
+                      cp -a /app/$d /data/$d
+                    else
+                      mkdir -p /data/$d
+                    fi
+                  fi
+                done
+        containers:
+          app:
+            image:
+              repository: ghcr.io/vegu-ai/talemate
+              tag: 0.40.1
+            env:
+              PYTHONUNBUFFERED: "1"
+              TALEMATE_FRONTEND_PORT: "8082"
+              TALEMATE_BACKEND_PORT: "5050"
+              TZ: ${TIMEZONE}
+              VITE_TALEMATE_BACKEND_WEBSOCKET_URL: wss://talemate.${SECRET_DOMAIN_FBE}/ws
+            probes:
+              startup:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /
+                    port: 8082
+                  periodSeconds: 5
+                  failureThreshold: 60
+              readiness:
+                enabled: true
+                custom: true
+                spec:
+                  tcpSocket:
+                    port: 8082
+                  periodSeconds: 10
+                  timeoutSeconds: 5
+                  failureThreshold: 3
+              liveness:
+                enabled: true
+                custom: true
+                spec:
+                  tcpSocket:
+                    port: 8082
+                  periodSeconds: 10
+                  timeoutSeconds: 5
+                  failureThreshold: 3
+    service:
+      app:
+        controller: talemate
+        ports:
+          http:
+            port: &port 8082
+          websocket:
+            port: &ws 5050
+    route:
+      app:
+        enabled: true
+        hostnames:
+          - "talemate.${SECRET_DOMAIN_FBE}"
+        parentRefs:
+          - name: external
+            namespace: kube-system
+            sectionName: https
+        rules:
+          - matches:
+              - path:
+                  type: PathPrefix
+                  value: /ws
+            backendRefs:
+              - identifier: app
+                port: *ws
+          - matches:
+              - path:
+                  type: PathPrefix
+                  value: /
+            backendRefs:
+              - identifier: app
+                port: *port
+    persistence:
+      data:
+        existingClaim: talemate-data
+        advancedMounts:
+          talemate:
+            seed:
+              - path: /data
+            app:
+              - path: /app/config.yaml
+                subPath: config.yaml
+              - path: /app/secrets
+                subPath: secrets
+              - path: /app/pi
+                subPath: pi
+              - path: /app/scenes
+                subPath: scenes
+              - path: /app/templates
+                subPath: templates
+              - path: /app/chroma
+                subPath: chroma
+              - path: /app/tts
+                subPath: tts
+      tmp:
+        type: emptyDir
+        globalMounts:
+          - path: /tmp
