@@ -1,0 +1,139 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/fluxcd-community/flux2-schemas/main/helmrelease-helm-v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: plaid-importer
+  namespace: home
+spec:
+  interval: 30m
+  chartRef:
+    kind: OCIRepository
+    name: app-template
+  install:
+    # The app cannot become ready until PLAID_CLIENT_ID / PLAID_SECRET exist in
+    # plaid-importer-secrets. Skip Helm's readiness wait at install so the pod is
+    # retained instead of the install timing out / uninstalling / exhausting retries.
+    disableWait: true
+    remediation:
+      retries: 5
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      retries: 3
+  dependsOn:
+    - name: csi-driver-cephfs
+      namespace: storage
+  values:
+    controllers:
+      plaid-importer:
+        replicas: 1
+        # SQLite and the in-process scheduler permit a single writer, so recreate instead of rolling.
+        strategy: Recreate
+        annotations:
+          reloader.stakater.com/auto: 'true'
+
+        pod:
+          automountServiceAccountToken: false
+          enableServiceLinks: false
+
+        containers:
+          app:
+            image:
+              repository: ghcr.io/sepffuzzball/plaid-importer-actual-budget
+              tag: sha-f5937a6@sha256:f8ce7f5f740fe2db970ea558f0c5de6f937aaf2eea29dde83f4e66664f65ef9f
+              pullPolicy: IfNotPresent
+
+            env:
+              TZ: "${TIMEZONE}"
+              NODE_ENV: production
+              APP_BIND: 0.0.0.0
+              APP_PORT: "8080"
+              APP_URL: https://plaid.${SECRET_DOMAIN}
+              PLAID_ENV: production
+              PLAID_PRODUCTS: transactions
+              PLAID_COUNTRY_CODES: US
+              PLAID_LANGUAGE: en
+              PLAID_REDIRECT_URI: https://plaid.${SECRET_DOMAIN}/link/oauth-return
+              DATABASE_PATH: /app/data/plaid-importer.db
+              ACTUAL_CACHE_DIR: /app/data/actual-cache
+              ACTUAL_SERVER_URL: https://budget.${SECRET_DOMAIN}
+              # The user creates a budget-scoped Actual API key in the UI per profile,
+              # so do not supply ACTUAL_SERVER_PASSWORD or ACTUAL_SERVER_API_KEY here.
+              # Keys are intentionally absent from plaid-importer-secrets until
+              # real credentials are supplied, so the app fails closed until
+              # both PLAID_CLIENT_ID and PLAID_SECRET exist.
+              PLAID_CLIENT_ID:
+                valueFrom:
+                  secretKeyRef:
+                    name: plaid-importer-secrets
+                    key: PLAID_CLIENT_ID
+              PLAID_SECRET:
+                valueFrom:
+                  secretKeyRef:
+                    name: plaid-importer-secrets
+                    key: PLAID_SECRET
+
+            envFrom:
+              - secretRef:
+                  name: plaid-importer-secrets
+
+            probes:
+              startup:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /healthz
+                    port: 8080
+                  periodSeconds: 10
+                  timeoutSeconds: 1
+                  failureThreshold: 30
+              readiness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /healthz
+                    port: 8080
+                  periodSeconds: 10
+                  timeoutSeconds: 1
+                  failureThreshold: 3
+              liveness:
+                enabled: true
+                custom: true
+                spec:
+                  tcpSocket:
+                    port: 8080
+                  periodSeconds: 10
+                  timeoutSeconds: 5
+                  failureThreshold: 3
+
+    service:
+      app:
+        controller: plaid-importer
+        forceRename: plaid-importer
+        ports:
+          http:
+            port: 8080
+
+    route:
+      app:
+        enabled: true
+        hostnames:
+          - plaid.${SECRET_DOMAIN}
+        parentRefs:
+          - name: external
+            namespace: kube-system
+            sectionName: https
+        rules:
+          - backendRefs:
+              - identifier: app
+                port: 8080
+
+    persistence:
+      config:
+        enabled: true
+        existingClaim: plaid-importer-data
+        globalMounts:
+          - path: /app/data

@@ -16,6 +16,7 @@ resources:
   - ./km/ks.yaml
   - ./mealie/ks.yaml
   - ./onefolderweb/ks.yaml
+  - ./plaid-importer/ks.yaml
   - ./primal-creator/ks.yaml
   - ./secrets.sops.yaml
   - ./spoolman/ks.yaml
