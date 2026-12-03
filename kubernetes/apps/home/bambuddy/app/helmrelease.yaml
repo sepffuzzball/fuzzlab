@@ -1,0 +1,110 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/fluxcd-community/flux2-schemas/main/helmrelease-helm-v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: bambuddy
+  namespace: home
+spec:
+  interval: 30m
+  chartRef:
+    kind: OCIRepository
+    name: app-template
+  install:
+    remediation:
+      retries: 5
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      retries: 3
+  dependsOn:
+    - name: csi-driver-cephfs
+      namespace: storage
+  values:
+    controllers:
+      bambuddy:
+        replicas: 1
+        # SQLite permits a single writer, so recreate instead of rolling.
+        strategy: Recreate
+        annotations:
+          reloader.stakater.com/auto: 'true'
+
+        # Expose the container on the host network so the LAN can reach it
+        # directly on node port 8000. ClusterFirstWithHostNet keeps in-cluster
+        # service discovery working while host networking is enabled.
+        pod:
+          hostNetwork: true
+          dnsPolicy: ClusterFirstWithHostNet
+
+        containers:
+          app:
+            image:
+              repository: ghcr.io/maziggy/bambuddy
+              tag: 1.3.2
+              pullPolicy: IfNotPresent
+
+            env:
+              TZ: "${TIMEZONE}"
+              PUID: "${PUID}"
+              PGID: "${PGID}"
+              PORT: 8000
+
+            probes:
+              liveness: &probes
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /health
+                    port: 8000
+                  periodSeconds: 10
+                  timeoutSeconds: 5
+                  failureThreshold: 3
+              readiness: *probes
+              startup:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /health
+                    port: 8000
+                  periodSeconds: 5
+                  timeoutSeconds: 5
+                  failureThreshold: 60
+
+    service:
+      app:
+        controller: bambuddy
+        ports:
+          http:
+            port: 8000
+
+    route:
+      app:
+        # The external HTTPRoute is enabled: this app is published over HTTPS
+        # through the kube-system gateway. Authentication must be configured in
+        # the Bambuddy UI before it is exposed.
+        enabled: true
+        hostnames:
+          - bambuddy.${SECRET_DOMAIN}
+        parentRefs:
+          - name: external
+            namespace: kube-system
+            sectionName: https
+        rules:
+          - backendRefs:
+              - identifier: app
+                port: 8000
+
+    persistence:
+      config:
+        enabled: true
+        existingClaim: bambuddy-data
+        globalMounts:
+          - path: /app/data
+      logs:
+        # Logs are ephemeral; all application state lives in /app/data.
+        enabled: true
+        type: emptyDir
+        globalMounts:
+          - path: /app/logs
