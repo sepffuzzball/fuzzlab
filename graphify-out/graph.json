@@ -357,6 +357,54 @@
       "source_location": "L1"
     },
     {
+      "id": "kubernetes_apps_home_bambuddy_readme_1_back_up_app_data_first",
+      "label": "1. Back up `/app/data` first",
+      "_origin": "ast",
+      "community": 11,
+      "community_name": "Bambuddy",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "1. back up `/app/data` first",
+      "source_file": "kubernetes/apps/home/bambuddy/README.md",
+      "source_location": "L141"
+    },
+    {
+      "id": "kubernetes_apps_home_bambuddy_readme_2_pre_flight_checks",
+      "label": "2. Pre-flight checks",
+      "_origin": "ast",
+      "community": 11,
+      "community_name": "Bambuddy",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "2. pre-flight checks",
+      "source_file": "kubernetes/apps/home/bambuddy/README.md",
+      "source_location": "L156"
+    },
+    {
+      "id": "kubernetes_apps_home_bambuddy_readme_3_generate_validate_apply_talos_config",
+      "label": "3. Generate, validate, apply Talos config",
+      "_origin": "ast",
+      "community": 11,
+      "community_name": "Bambuddy",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "3. generate, validate, apply talos config",
+      "source_file": "kubernetes/apps/home/bambuddy/README.md",
+      "source_location": "L169"
+    },
+    {
+      "id": "kubernetes_apps_home_bambuddy_readme_4_reconcile_and_verify",
+      "label": "4. Reconcile and verify",
+      "_origin": "ast",
+      "community": 11,
+      "community_name": "Bambuddy",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "4. reconcile and verify",
+      "source_file": "kubernetes/apps/home/bambuddy/README.md",
+      "source_location": "L207"
+    },
+    {
       "id": "kubernetes_apps_home_bambuddy_readme_app_data_persistent",
       "label": "`/app/data` (persistent)",
       "_origin": "ast",
@@ -366,7 +414,7 @@
       "node_kind": "heading",
       "norm_label": "`/app/data` (persistent)",
       "source_file": "kubernetes/apps/home/bambuddy/README.md",
-      "source_location": "L67"
+      "source_location": "L288"
     },
     {
       "id": "kubernetes_apps_home_bambuddy_readme_app_logs_ephemeral",
@@ -378,7 +426,7 @@
       "node_kind": "heading",
       "norm_label": "`/app/logs` (ephemeral)",
       "source_file": "kubernetes/apps/home/bambuddy/README.md",
-      "source_location": "L107"
+      "source_location": "L327"
     },
     {
       "id": "kubernetes_apps_home_bambuddy_readme_bambuddy",
@@ -393,6 +441,42 @@
       "source_location": "L1"
     },
     {
+      "id": "kubernetes_apps_home_bambuddy_readme_container_image",
+      "label": "Container image",
+      "_origin": "ast",
+      "community": 11,
+      "community_name": "Bambuddy",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "container image",
+      "source_file": "kubernetes/apps/home/bambuddy/README.md",
+      "source_location": "L29"
+    },
+    {
+      "id": "kubernetes_apps_home_bambuddy_readme_deployment_profile",
+      "label": "Deployment profile",
+      "_origin": "ast",
+      "community": 11,
+      "community_name": "Bambuddy",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "deployment profile",
+      "source_file": "kubernetes/apps/home/bambuddy/README.md",
+      "source_location": "L13"
+    },
+    {
+      "id": "kubernetes_apps_home_bambuddy_readme_deployment_upgrade_runbook",
+      "label": "Deployment / upgrade runbook",
+      "_origin": "ast",
+      "community": 11,
+      "community_name": "Bambuddy",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "deployment / upgrade runbook",
+      "source_file": "kubernetes/apps/home/bambuddy/README.md",
+      "source_location": "L135"
+    },
+    {
       "id": "kubernetes_apps_home_bambuddy_readme_expected_state",
       "label": "Expected state",
       "_origin": "ast",
@@ -402,31 +486,67 @@
       "node_kind": "heading",
       "norm_label": "expected state",
       "source_file": "kubernetes/apps/home/bambuddy/README.md",
-      "source_location": "L113"
+      "source_location": "L333"
     },
     {
-      "id": "kubernetes_apps_home_bambuddy_readme_first_run_setup_safe_setup",
-      "label": "First-run setup (safe setup)",
+      "id": "kubernetes_apps_home_bambuddy_readme_management_access_route_and_ports",
+      "label": "Management access, route, and ports",
       "_origin": "ast",
       "community": 11,
       "community_name": "Bambuddy",
       "file_type": "document",
       "node_kind": "heading",
-      "norm_label": "first-run setup (safe setup)",
+      "norm_label": "management access, route, and ports",
       "source_file": "kubernetes/apps/home/bambuddy/README.md",
-      "source_location": "L35"
+      "source_location": "L85"
     },
     {
-      "id": "kubernetes_apps_home_bambuddy_readme_host_networking_and_lan_exposure",
-      "label": "Host networking and LAN exposure",
+      "id": "kubernetes_apps_home_bambuddy_readme_per_queue_setup_bambuddy_ui",
+      "label": "Per-queue setup (Bambuddy UI)",
       "_origin": "ast",
       "community": 11,
       "community_name": "Bambuddy",
       "file_type": "document",
       "node_kind": "heading",
-      "norm_label": "host networking and lan exposure",
+      "norm_label": "per-queue setup (bambuddy ui)",
       "source_file": "kubernetes/apps/home/bambuddy/README.md",
-      "source_location": "L10"
+      "source_location": "L223"
+    },
+    {
+      "id": "kubernetes_apps_home_bambuddy_readme_single_node_outage_and_rollback",
+      "label": "Single-node outage and rollback",
+      "_origin": "ast",
+      "community": 11,
+      "community_name": "Bambuddy",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "single-node outage and rollback",
+      "source_file": "kubernetes/apps/home/bambuddy/README.md",
+      "source_location": "L276"
+    },
+    {
+      "id": "kubernetes_apps_home_bambuddy_readme_site_addressing",
+      "label": "Site addressing",
+      "_origin": "ast",
+      "community": 11,
+      "community_name": "Bambuddy",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "site addressing",
+      "source_file": "kubernetes/apps/home/bambuddy/README.md",
+      "source_location": "L42"
+    },
+    {
+      "id": "kubernetes_apps_home_bambuddy_readme_smoke_test",
+      "label": "Smoke test",
+      "_origin": "ast",
+      "community": 11,
+      "community_name": "Bambuddy",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "smoke test",
+      "source_file": "kubernetes/apps/home/bambuddy/README.md",
+      "source_location": "L261"
     },
     {
       "id": "kubernetes_apps_home_bambuddy_readme_sqlite_on_cephfs",
@@ -438,7 +558,7 @@
       "node_kind": "heading",
       "norm_label": "sqlite on cephfs",
       "source_file": "kubernetes/apps/home/bambuddy/README.md",
-      "source_location": "L87"
+      "source_location": "L307"
     },
     {
       "id": "kubernetes_apps_home_bambuddy_readme_storage",
@@ -450,7 +570,103 @@
       "node_kind": "heading",
       "norm_label": "storage",
       "source_file": "kubernetes/apps/home/bambuddy/README.md",
-      "source_location": "L65"
+      "source_location": "L286"
+    },
+    {
+      "id": "kubernetes_apps_home_bambuddy_slicer_setup",
+      "label": "SLICER-SETUP.md",
+      "_origin": "ast",
+      "community": 11,
+      "community_name": "Bambuddy",
+      "file_type": "document",
+      "node_kind": "page",
+      "norm_label": "slicer-setup.md",
+      "source_file": "kubernetes/apps/home/bambuddy/SLICER-SETUP.md",
+      "source_location": "L1"
+    },
+    {
+      "id": "kubernetes_apps_home_bambuddy_slicer_setup_1_get_your_access_code_and_the_ca_certificate",
+      "label": "1. Get your access code and the CA certificate",
+      "_origin": "ast",
+      "community": 11,
+      "community_name": "Bambuddy",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "1. get your access code and the ca certificate",
+      "source_file": "kubernetes/apps/home/bambuddy/SLICER-SETUP.md",
+      "source_location": "L18"
+    },
+    {
+      "id": "kubernetes_apps_home_bambuddy_slicer_setup_2_install_the_ca_once_platform_specific",
+      "label": "2. Install the CA once (platform-specific)",
+      "_origin": "ast",
+      "community": 11,
+      "community_name": "Bambuddy",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "2. install the ca once (platform-specific)",
+      "source_file": "kubernetes/apps/home/bambuddy/SLICER-SETUP.md",
+      "source_location": "L42"
+    },
+    {
+      "id": "kubernetes_apps_home_bambuddy_slicer_setup_3_pair_each_queue_in_the_slicer",
+      "label": "3. Pair each queue in the slicer",
+      "_origin": "ast",
+      "community": 11,
+      "community_name": "Bambuddy",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "3. pair each queue in the slicer",
+      "source_file": "kubernetes/apps/home/bambuddy/SLICER-SETUP.md",
+      "source_location": "L91"
+    },
+    {
+      "id": "kubernetes_apps_home_bambuddy_slicer_setup_4_choose_the_matching_model_and_send",
+      "label": "4. Choose the matching model and send",
+      "_origin": "ast",
+      "community": 11,
+      "community_name": "Bambuddy",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "4. choose the matching model and send",
+      "source_file": "kubernetes/apps/home/bambuddy/SLICER-SETUP.md",
+      "source_location": "L107"
+    },
+    {
+      "id": "kubernetes_apps_home_bambuddy_slicer_setup_5_test_and_confirm",
+      "label": "5. Test and confirm",
+      "_origin": "ast",
+      "community": 11,
+      "community_name": "Bambuddy",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "5. test and confirm",
+      "source_file": "kubernetes/apps/home/bambuddy/SLICER-SETUP.md",
+      "source_location": "L122"
+    },
+    {
+      "id": "kubernetes_apps_home_bambuddy_slicer_setup_6_troubleshooting",
+      "label": "6. Troubleshooting",
+      "_origin": "ast",
+      "community": 11,
+      "community_name": "Bambuddy",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "6. troubleshooting",
+      "source_file": "kubernetes/apps/home/bambuddy/SLICER-SETUP.md",
+      "source_location": "L133"
+    },
+    {
+      "id": "kubernetes_apps_home_bambuddy_slicer_setup_connect_your_slicer_to_the_bambuddy_print_queues",
+      "label": "Connect your slicer to the Bambuddy print queues",
+      "_origin": "ast",
+      "community": 11,
+      "community_name": "Bambuddy",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "connect your slicer to the bambuddy print queues",
+      "source_file": "kubernetes/apps/home/bambuddy/SLICER-SETUP.md",
+      "source_location": "L1"
     },
     {
       "id": "kubernetes_apps_dev_coder_app_runbooks_coderd",
@@ -2662,21 +2878,6 @@
       "source_url": null
     },
     {
-      "id": "kubernetes_apps_media_pv_smb_lcl",
-      "label": "lcl Shared SMB Storage (main share)",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 1,
-      "community_name": "Lidarr HelmRelease",
-      "contributor": null,
-      "file_type": "document",
-      "norm_label": "lcl shared smb storage (main share)",
-      "source_file": "kubernetes/apps/media/pv-smb.yaml",
-      "source_location": null,
-      "source_url": null
-    },
-    {
       "id": "kubernetes_apps_media_pv_smb_lcl_downloads",
       "label": "lcl Downloads SMB Storage",
       "_origin": "semantic",
@@ -3127,6 +3328,81 @@
       "source_url": null
     },
     {
+      "id": "kubernetes_apps_media_tautulli_app_helmrelease_helmrelease",
+      "label": "Tautulli HelmRelease",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 17,
+      "community_name": "Tautulli HelmRelease",
+      "contributor": null,
+      "file_type": "code",
+      "norm_label": "tautulli helmrelease",
+      "source_file": "kubernetes/apps/media/tautulli/app/helmrelease.yaml",
+      "source_location": null,
+      "source_url": null
+    },
+    {
+      "id": "kubernetes_apps_media_tautulli_app_kustomization_kustomization",
+      "label": "Tautulli Kustomization",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 17,
+      "community_name": "Tautulli HelmRelease",
+      "contributor": null,
+      "file_type": "code",
+      "norm_label": "tautulli kustomization",
+      "source_file": "kubernetes/apps/media/tautulli/app/kustomization.yaml",
+      "source_location": null,
+      "source_url": null
+    },
+    {
+      "id": "kubernetes_apps_media_tautulli_app_pv_ceph_persistentvolume",
+      "label": "Tautulli Config PV",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 17,
+      "community_name": "Tautulli HelmRelease",
+      "contributor": null,
+      "file_type": "code",
+      "norm_label": "tautulli config pv",
+      "source_file": "kubernetes/apps/media/tautulli/app/pv-ceph.yaml",
+      "source_location": null,
+      "source_url": null
+    },
+    {
+      "id": "kubernetes_apps_media_tautulli_app_pv_ceph_persistentvolumeclaim",
+      "label": "Tautulli Config PVC",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 17,
+      "community_name": "Tautulli HelmRelease",
+      "contributor": null,
+      "file_type": "code",
+      "norm_label": "tautulli config pvc",
+      "source_file": "kubernetes/apps/media/tautulli/app/pv-ceph.yaml",
+      "source_location": null,
+      "source_url": null
+    },
+    {
+      "id": "kubernetes_apps_media_tautulli_app_helmrelease_app",
+      "label": "Tautulli",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 17,
+      "community_name": "Tautulli HelmRelease",
+      "contributor": null,
+      "file_type": "concept",
+      "norm_label": "tautulli",
+      "source_file": "kubernetes/apps/media/tautulli/app/helmrelease.yaml",
+      "source_location": null,
+      "source_url": null
+    },
+    {
       "id": "kubernetes_apps_media_jellyfin_ks_kustomization",
       "label": "Jellyfin Flux Kustomization",
       "_origin": "semantic",
@@ -3457,66 +3733,6 @@
       "source_url": null
     },
     {
-      "id": "kubernetes_apps_media_tautulli_app_helmrelease_helmrelease",
-      "label": "Tautulli HelmRelease",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 2,
-      "community_name": "Plex",
-      "contributor": null,
-      "file_type": "code",
-      "norm_label": "tautulli helmrelease",
-      "source_file": "kubernetes/apps/media/tautulli/app/helmrelease.yaml",
-      "source_location": null,
-      "source_url": null
-    },
-    {
-      "id": "kubernetes_apps_media_tautulli_app_kustomization_kustomization",
-      "label": "Tautulli Kustomization",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 2,
-      "community_name": "Plex",
-      "contributor": null,
-      "file_type": "code",
-      "norm_label": "tautulli kustomization",
-      "source_file": "kubernetes/apps/media/tautulli/app/kustomization.yaml",
-      "source_location": null,
-      "source_url": null
-    },
-    {
-      "id": "kubernetes_apps_media_tautulli_app_pv_ceph_persistentvolume",
-      "label": "Tautulli Config PV",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 2,
-      "community_name": "Plex",
-      "contributor": null,
-      "file_type": "code",
-      "norm_label": "tautulli config pv",
-      "source_file": "kubernetes/apps/media/tautulli/app/pv-ceph.yaml",
-      "source_location": null,
-      "source_url": null
-    },
-    {
-      "id": "kubernetes_apps_media_tautulli_app_pv_ceph_persistentvolumeclaim",
-      "label": "Tautulli Config PVC",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 2,
-      "community_name": "Plex",
-      "contributor": null,
-      "file_type": "code",
-      "norm_label": "tautulli config pvc",
-      "source_file": "kubernetes/apps/media/tautulli/app/pv-ceph.yaml",
-      "source_location": null,
-      "source_url": null
-    },
-    {
       "id": "kubernetes_apps_media_crunchy_postgres_operator",
       "label": "Crunchy Postgres Operator",
       "_origin": "semantic",
@@ -3693,21 +3909,6 @@
       "file_type": "concept",
       "norm_label": "sonarr",
       "source_file": "kubernetes/apps/media/sonarr/ks.yaml",
-      "source_location": null,
-      "source_url": null
-    },
-    {
-      "id": "kubernetes_apps_media_tautulli_app_helmrelease_app",
-      "label": "Tautulli",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 2,
-      "community_name": "Plex",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "tautulli",
-      "source_file": "kubernetes/apps/media/tautulli/app/helmrelease.yaml",
       "source_location": null,
       "source_url": null
     },
@@ -4053,6 +4254,21 @@
       "file_type": "document",
       "norm_label": "prowlarr flux kustomization (external monitor)",
       "source_file": "kubernetes/apps/media/prowlarr/ks.yaml",
+      "source_location": null,
+      "source_url": null
+    },
+    {
+      "id": "kubernetes_apps_media_pv_smb_lcl",
+      "label": "lcl Shared SMB Storage (main share)",
+      "_origin": "semantic",
+      "author": null,
+      "captured_at": null,
+      "community": 3,
+      "community_name": "CephFS CSI Driver",
+      "contributor": null,
+      "file_type": "document",
+      "norm_label": "lcl shared smb storage (main share)",
+      "source_file": "kubernetes/apps/media/pv-smb.yaml",
       "source_location": null,
       "source_url": null
     },
@@ -5381,40 +5597,62 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "kubernetes/apps/home/bambuddy/README.md",
-      "source_location": "L87",
+      "source_location": "L307",
       "weight": 1.0
     },
     {
       "source": "kubernetes_apps_home_bambuddy_readme_bambuddy",
-      "target": "kubernetes_apps_home_bambuddy_readme_host_networking_and_lan_exposure",
+      "target": "kubernetes_apps_home_bambuddy_readme_deployment_profile",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "kubernetes/apps/home/bambuddy/README.md",
-      "source_location": "L10",
+      "source_location": "L13",
       "weight": 1.0
     },
     {
       "source": "kubernetes_apps_home_bambuddy_readme_bambuddy",
-      "target": "kubernetes_apps_home_bambuddy_readme_expected_state",
+      "target": "kubernetes_apps_home_bambuddy_readme_deployment_upgrade_runbook",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "kubernetes/apps/home/bambuddy/README.md",
-      "source_location": "L113",
+      "source_location": "L135",
       "weight": 1.0
     },
     {
       "source": "kubernetes_apps_home_bambuddy_readme_bambuddy",
-      "target": "kubernetes_apps_home_bambuddy_readme_first_run_setup_safe_setup",
+      "target": "kubernetes_apps_home_bambuddy_readme_per_queue_setup_bambuddy_ui",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "kubernetes/apps/home/bambuddy/README.md",
-      "source_location": "L35",
+      "source_location": "L223",
+      "weight": 1.0
+    },
+    {
+      "source": "kubernetes_apps_home_bambuddy_readme_bambuddy",
+      "target": "kubernetes_apps_home_bambuddy_readme_smoke_test",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "kubernetes/apps/home/bambuddy/README.md",
+      "source_location": "L261",
+      "weight": 1.0
+    },
+    {
+      "source": "kubernetes_apps_home_bambuddy_readme_bambuddy",
+      "target": "kubernetes_apps_home_bambuddy_readme_single_node_outage_and_rollback",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "kubernetes/apps/home/bambuddy/README.md",
+      "source_location": "L276",
       "weight": 1.0
     },
     {
@@ -5425,18 +5663,95 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "kubernetes/apps/home/bambuddy/README.md",
-      "source_location": "L65",
+      "source_location": "L286",
       "weight": 1.0
     },
     {
-      "source": "kubernetes_apps_home_bambuddy_readme_storage",
-      "target": "kubernetes_apps_home_bambuddy_readme_app_logs_ephemeral",
+      "source": "kubernetes_apps_home_bambuddy_readme_bambuddy",
+      "target": "kubernetes_apps_home_bambuddy_readme_expected_state",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "kubernetes/apps/home/bambuddy/README.md",
-      "source_location": "L107",
+      "source_location": "L333",
+      "weight": 1.0
+    },
+    {
+      "source": "kubernetes_apps_home_bambuddy_readme_bambuddy",
+      "target": "kubernetes_apps_home_bambuddy_readme_site_addressing",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "kubernetes/apps/home/bambuddy/README.md",
+      "source_location": "L42",
+      "weight": 1.0
+    },
+    {
+      "source": "kubernetes_apps_home_bambuddy_readme_bambuddy",
+      "target": "kubernetes_apps_home_bambuddy_readme_management_access_route_and_ports",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "kubernetes/apps/home/bambuddy/README.md",
+      "source_location": "L85",
+      "weight": 1.0
+    },
+    {
+      "source": "kubernetes_apps_home_bambuddy_readme_deployment_profile",
+      "target": "kubernetes_apps_home_bambuddy_readme_container_image",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "kubernetes/apps/home/bambuddy/README.md",
+      "source_location": "L29",
+      "weight": 1.0
+    },
+    {
+      "source": "kubernetes_apps_home_bambuddy_readme_deployment_upgrade_runbook",
+      "target": "kubernetes_apps_home_bambuddy_readme_1_back_up_app_data_first",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "kubernetes/apps/home/bambuddy/README.md",
+      "source_location": "L141",
+      "weight": 1.0
+    },
+    {
+      "source": "kubernetes_apps_home_bambuddy_readme_deployment_upgrade_runbook",
+      "target": "kubernetes_apps_home_bambuddy_readme_2_pre_flight_checks",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "kubernetes/apps/home/bambuddy/README.md",
+      "source_location": "L156",
+      "weight": 1.0
+    },
+    {
+      "source": "kubernetes_apps_home_bambuddy_readme_deployment_upgrade_runbook",
+      "target": "kubernetes_apps_home_bambuddy_readme_3_generate_validate_apply_talos_config",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "kubernetes/apps/home/bambuddy/README.md",
+      "source_location": "L169",
+      "weight": 1.0
+    },
+    {
+      "source": "kubernetes_apps_home_bambuddy_readme_deployment_upgrade_runbook",
+      "target": "kubernetes_apps_home_bambuddy_readme_4_reconcile_and_verify",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "kubernetes/apps/home/bambuddy/README.md",
+      "source_location": "L207",
       "weight": 1.0
     },
     {
@@ -5447,7 +5762,95 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "kubernetes/apps/home/bambuddy/README.md",
-      "source_location": "L67",
+      "source_location": "L288",
+      "weight": 1.0
+    },
+    {
+      "source": "kubernetes_apps_home_bambuddy_readme_storage",
+      "target": "kubernetes_apps_home_bambuddy_readme_app_logs_ephemeral",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "kubernetes/apps/home/bambuddy/README.md",
+      "source_location": "L327",
+      "weight": 1.0
+    },
+    {
+      "source": "kubernetes_apps_home_bambuddy_slicer_setup",
+      "target": "kubernetes_apps_home_bambuddy_slicer_setup_connect_your_slicer_to_the_bambuddy_print_queues",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "kubernetes/apps/home/bambuddy/SLICER-SETUP.md",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "kubernetes_apps_home_bambuddy_slicer_setup_connect_your_slicer_to_the_bambuddy_print_queues",
+      "target": "kubernetes_apps_home_bambuddy_slicer_setup_4_choose_the_matching_model_and_send",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "kubernetes/apps/home/bambuddy/SLICER-SETUP.md",
+      "source_location": "L107",
+      "weight": 1.0
+    },
+    {
+      "source": "kubernetes_apps_home_bambuddy_slicer_setup_connect_your_slicer_to_the_bambuddy_print_queues",
+      "target": "kubernetes_apps_home_bambuddy_slicer_setup_5_test_and_confirm",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "kubernetes/apps/home/bambuddy/SLICER-SETUP.md",
+      "source_location": "L122",
+      "weight": 1.0
+    },
+    {
+      "source": "kubernetes_apps_home_bambuddy_slicer_setup_connect_your_slicer_to_the_bambuddy_print_queues",
+      "target": "kubernetes_apps_home_bambuddy_slicer_setup_6_troubleshooting",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "kubernetes/apps/home/bambuddy/SLICER-SETUP.md",
+      "source_location": "L133",
+      "weight": 1.0
+    },
+    {
+      "source": "kubernetes_apps_home_bambuddy_slicer_setup_connect_your_slicer_to_the_bambuddy_print_queues",
+      "target": "kubernetes_apps_home_bambuddy_slicer_setup_1_get_your_access_code_and_the_ca_certificate",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "kubernetes/apps/home/bambuddy/SLICER-SETUP.md",
+      "source_location": "L18",
+      "weight": 1.0
+    },
+    {
+      "source": "kubernetes_apps_home_bambuddy_slicer_setup_connect_your_slicer_to_the_bambuddy_print_queues",
+      "target": "kubernetes_apps_home_bambuddy_slicer_setup_2_install_the_ca_once_platform_specific",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "kubernetes/apps/home/bambuddy/SLICER-SETUP.md",
+      "source_location": "L42",
+      "weight": 1.0
+    },
+    {
+      "source": "kubernetes_apps_home_bambuddy_slicer_setup_connect_your_slicer_to_the_bambuddy_print_queues",
+      "target": "kubernetes_apps_home_bambuddy_slicer_setup_3_pair_each_queue_in_the_slicer",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "kubernetes/apps/home/bambuddy/SLICER-SETUP.md",
+      "source_location": "L91",
       "weight": 1.0
     },
     {
@@ -6240,6 +6643,17 @@
       "confidence_score": 1.0,
       "source_file": "scripts/lib/common.sh",
       "source_location": "L92",
+      "weight": 1.0
+    },
+    {
+      "source": "kubernetes_apps_home_bambuddy_readme",
+      "target": "kubernetes_apps_home_bambuddy_slicer_setup",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "kubernetes/apps/home/bambuddy/README.md",
+      "source_location": "L11",
       "weight": 1.0
     },
     {
@@ -10558,5 +10972,5 @@
       "source_file": "kubernetes/apps/media/audiobookshelf/app/helmrelease.yaml"
     }
   ],
-  "built_at_commit": "511961f07f188fb556a9bd686ed3d436e4cfd2f2"
+  "built_at_commit": "281ecf40d3a1cca5b572d5600e36dbc688c98c05"
 }

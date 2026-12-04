@@ -5,3 +5,6 @@ machine:
     nodeIP:
       validSubnets:
         - 10.0.100.0/22
+        # Exclude the Bambuddy pod host-network alias pair so kubelet never
+        # selects it as the Node IP (negative matches must come last).
+        - '!10.0.103.20/31'

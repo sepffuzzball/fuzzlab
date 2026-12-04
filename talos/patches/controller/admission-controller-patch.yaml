@@ -1,2 +1,10 @@
-- op: remove
-  path: /cluster/apiServer/admissionControl
+# Strategic merge patch (Kustomize-style). Talos v1.13 writes machine configs as
+# multi-document YAML, which does not support JSON6902 patches, so this must be a
+# strategic merge (map) patch rather than a `- op: remove` list.
+# `$$patch: delete` removes the whole `cluster.apiServer.admissionControl` object;
+# the doubled `$$` escapes a literal `$` from Talhelper's envsubst, rendering as
+# `$patch: delete`.
+cluster:
+  apiServer:
+    admissionControl:
+      $$patch: delete

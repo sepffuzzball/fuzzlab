@@ -1,16 +1,16 @@
-# Graph Report - fuzzlab  (2026-12-03)
+# Graph Report - fuzzlab  (2026-12-04)
 
 ## Corpus Check
-- 23 files · ~72,216 words
+- 24 files · ~74,986 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 321 nodes · 530 edges · 17 communities (15 shown, 2 thin omitted)
-- Extraction: 90% EXTRACTED · 9% INFERRED · 0% AMBIGUOUS · INFERRED: 50 edges (avg confidence: 0.87)
+- 339 nodes · 548 edges · 18 communities (16 shown, 2 thin omitted)
+- Extraction: 91% EXTRACTED · 9% INFERRED · 0% AMBIGUOUS · INFERRED: 50 edges (avg confidence: 0.87)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `511961f0`
+- Built from commit: `281ecf40`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -32,6 +32,7 @@
 - common.sh
 - Provisionerd Runbooks
 - Talos Patching
+- Tautulli HelmRelease
 
 ## God Nodes (most connected - your core abstractions)
 1. `CephFS CSI Driver` - 41 edges
@@ -41,21 +42,21 @@
 5. `Kubernetes Tofu` - 11 edges
 6. `cluster-secrets Secret (postBuild substituteFrom)` - 11 edges
 7. `cluster-settings ConfigMap (postBuild substituteFrom)` - 11 edges
-8. `deluge` - 10 edges
-9. `radarr` - 10 edges
-10. `slskd` - 10 edges
+8. `Bambuddy` - 10 edges
+9. `deluge` - 10 edges
+10. `radarr` - 10 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Soundscout HelmRelease` --semantically_similar_to--> `DiscoveryLastFM Flux Kustomization`  [INFERRED] [semantically similar]
   kubernetes/apps/media/soundscout/app/helmrelease.yaml → kubernetes/apps/media/discoverylastfm/ks.yaml
+- `Tautulli` --conceptually_related_to--> `Plex`  [INFERRED]
+  kubernetes/apps/media/tautulli/app/helmrelease.yaml → kubernetes/apps/media/plex/app/helmrelease.yaml
 - `lcl (shared media storage)` --conceptually_related_to--> `lcl-downloads (downloads storage)`  [AMBIGUOUS]
   kubernetes/apps/media/alac-to-flac/app/helmrelease.yaml → kubernetes/apps/media/deluge/app/helmrelease.yaml
 - `deluge` --semantically_similar_to--> `slskd`  [INFERRED] [semantically similar]
   kubernetes/apps/media/deluge/app/helmrelease.yaml → kubernetes/apps/media/slskd/app/helmrelease.yaml
 - `radarr` --semantically_similar_to--> `lazylibrarian`  [INFERRED] [semantically similar]
   kubernetes/apps/media/radarr/app/helmrelease.yaml → kubernetes/apps/media/lazylibrarian/app/helmrelease.yaml
-- `Jellyfin HelmRelease` --conceptually_related_to--> `Jellyfin LoadBalancer Service`  [INFERRED]
-  kubernetes/apps/media/jellyfin/app/helmrelease.yaml → kubernetes/apps/media/jellyfin/app/loadbalancer.yaml
 
 ## Import Cycles
 - None detected.
@@ -75,7 +76,7 @@
 - **Media apps deployed via the app-template Helm chart with cephfs config storage** — kubernetes_apps_media_audiobookshelf_app_helmrelease_audiobookshelf, kubernetes_apps_media_discoverylastfm_app_helmrelease_discoverylastfm, kubernetes_apps_media_prowlarr_app_helmrelease_prowlarr, kubernetes_apps_media_sabnzbd_app_helmrelease_sabnzbd, kubernetes_apps_media_watcharr_app_helmrelease_watcharr [INFERRED 0.90]
 - **Media apps mounting the shared lcl media library volume** — kubernetes_apps_media_audiobookshelf_app_helmrelease_audiobookshelf, kubernetes_apps_media_prowlarr_app_helmrelease_prowlarr, kubernetes_apps_media_sabnzbd_app_helmrelease_sabnzbd [INFERRED 0.95]
 
-## Communities (17 total, 2 thin omitted)
+## Communities (18 total, 2 thin omitted)
 
 ### Community 0 - "deluge"
 Cohesion: 0.14
@@ -83,15 +84,15 @@ Nodes (31): alac-to-flac, app-template Helm chart, csi-driver-cephfs, csi-driver
 
 ### Community 1 - "Lidarr HelmRelease"
 Cohesion: 0.09
-Nodes (39): app-template OCIRepository Helm chart, crunchy-pgo-secrets ClusterSecretStore, GPU hardware transcoding for Jellyfin, Jellyfin HelmRelease, Jellyfin Application Kustomization, Jellyfin LoadBalancer Service, Jellyfin Config Storage (CephFS PVC/PV), lcl Shared SMB Storage (main share) (+31 more)
+Nodes (38): app-template OCIRepository Helm chart, crunchy-pgo-secrets ClusterSecretStore, GPU hardware transcoding for Jellyfin, Jellyfin HelmRelease, Jellyfin Application Kustomization, Jellyfin LoadBalancer Service, Jellyfin Config Storage (CephFS PVC/PV), lcl Downloads SMB Storage (+30 more)
 
 ### Community 2 - "Plex"
-Cohesion: 0.08
-Nodes (39): Crunchy Postgres Operator, CSI Driver CephFS, CSI Driver SMB, Gatus Monitoring Component, Jellyfin, Jellyfin Flux Kustomization, Lidarr-PR Database ExternalSecret, Lidarr-PR (+31 more)
+Cohesion: 0.10
+Nodes (34): Crunchy Postgres Operator, CSI Driver CephFS, CSI Driver SMB, Gatus Monitoring Component, Jellyfin, Jellyfin Flux Kustomization, Lidarr-PR Database ExternalSecret, Lidarr-PR (+26 more)
 
 ### Community 3 - "CephFS CSI Driver"
-Cohesion: 0.22
-Nodes (31): cluster-secrets Secret (postBuild substituteFrom), cluster-settings ConfigMap (postBuild substituteFrom), Crunchy Postgres Operator, CephFS CSI Driver, SMB CSI Driver, flux-system GitRepository (sourceRef), Flux System GitRepository, gatus external health-check component (+23 more)
+Cohesion: 0.21
+Nodes (32): cluster-secrets Secret (postBuild substituteFrom), cluster-settings ConfigMap (postBuild substituteFrom), Crunchy Postgres Operator, CephFS CSI Driver, SMB CSI Driver, flux-system GitRepository (sourceRef), Flux System GitRepository, gatus external health-check component (+24 more)
 
 ### Community 4 - "Prowlarr HelmRelease (indexer)"
 Cohesion: 0.16
@@ -122,8 +123,8 @@ Cohesion: 0.33
 Nodes (9): apply_crds(), apply_namespaces(), apply_sops_secrets(), LOG_LEVEL, main(), ROOT_DIR, bootstrap-apps.sh script, sync_helm_releases() (+1 more)
 
 ### Community 11 - "Bambuddy"
-Cohesion: 0.22
-Nodes (8): `/app/data` (persistent), `/app/logs` (ephemeral), Bambuddy, Expected state, First-run setup (safe setup), Host networking and LAN exposure, SQLite on CephFS, Storage
+Cohesion: 0.07
+Nodes (25): 1. Back up `/app/data` first, 2. Pre-flight checks, 3. Generate, validate, apply Talos config, 4. Reconcile and verify, `/app/data` (persistent), `/app/logs` (ephemeral), Bambuddy, Container image (+17 more)
 
 ### Community 12 - "Coderd Runbooks"
 Cohesion: 0.25
@@ -137,6 +138,10 @@ Nodes (5): Init fresh Vault, Migrate existing vault to auto-unseal with gcpckms,
 Cohesion: 0.60
 Nodes (4): check_cli(), check_env(), log(), common.sh script
 
+### Community 17 - "Tautulli HelmRelease"
+Cohesion: 0.50
+Nodes (5): Tautulli, Tautulli HelmRelease, Tautulli Kustomization, Tautulli Config PV, Tautulli Config PVC
+
 ## Ambiguous Edges - Review These
 - `lcl (shared media storage)` → `lcl-music (music storage)`  [AMBIGUOUS]
   kubernetes/apps/media/alac-to-flac/app/helmrelease.yaml · relation: conceptually_related_to
@@ -144,8 +149,8 @@ Nodes (4): check_cli(), check_env(), log(), common.sh script
   kubernetes/apps/media/alac-to-flac/app/helmrelease.yaml · relation: conceptually_related_to
 
 ## Knowledge Gaps
-- **114 isolated node(s):** `$schema`, `model`, `variant`, `fallback_models`, `model` (+109 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 126 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **128 isolated node(s):** `$schema`, `model`, `variant`, `fallback_models`, `model` (+123 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 139 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **2 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
@@ -156,12 +161,12 @@ _Questions this graph is uniquely positioned to answer:_
 - **What is the exact relationship between `lcl (shared media storage)` and `lcl-downloads (downloads storage)`?**
   _Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low._
 - **Why does `CephFS CSI Driver` connect `CephFS CSI Driver` to `Lidarr HelmRelease`, `Prowlarr HelmRelease (indexer)`?**
-  _High betweenness centrality (0.089) - this node is a cross-community bridge._
+  _High betweenness centrality (0.079) - this node is a cross-community bridge._
 - **Why does `Lidarr-PR Flux Kustomization` connect `CephFS CSI Driver` to `Plex`?**
-  _High betweenness centrality (0.051) - this node is a cross-community bridge._
+  _High betweenness centrality (0.045) - this node is a cross-community bridge._
 - **Why does `Lidarr-PR Kustomization` connect `Plex` to `CephFS CSI Driver`?**
-  _High betweenness centrality (0.048) - this node is a cross-community bridge._
+  _High betweenness centrality (0.043) - this node is a cross-community bridge._
 - **Are the 5 inferred relationships involving `CephFS CSI Driver` (e.g. with `SMB CSI Driver` and `Lidarr CephFS PVC/PersistentVolume`) actually correct?**
   _`CephFS CSI Driver` has 5 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `$schema`, `model`, `variant` to the rest of the system?**
-  _114 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _128 weakly-connected nodes found - possible documentation gaps or missing edges._

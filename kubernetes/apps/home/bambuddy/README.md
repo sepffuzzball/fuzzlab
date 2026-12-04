@@ -1,70 +1,287 @@
 # Bambuddy
 
-[Bambuddy](https://github.com/maziggy/bambuddy) is a self-hosted Bambu Lab
-printer management and print-archival dashboard for monitoring your printers
-and keeping a record of print jobs. It is deployed as a Flux-managed `home`
-application using the shared
+Self-hosted Bambu Lab printer management and print-archival dashboard, deployed
+as a Flux-managed `home` application using the shared
 [`app-template`](../../../components/common/repos/app-template/ocirepository.yaml)
 Helm chart (pinned to `4.1.1`).
 
-## Host networking and LAN exposure
+This instance also runs two **print-queue virtual printers** (Bambu Lab H3C and
+A1). They are not physical printers: a slicer sends a print, Bambuddy stores
+it, and a person starts it later. The standalone household slicer guide is
+[`SLICER-SETUP.md`](./SLICER-SETUP.md).
 
-The pod runs with `hostNetwork: true` (and `dnsPolicy: ClusterFirstWithHostNet`
-so in-cluster service discovery still works). This binds the application
-directly to the node's network interfaces: port **8000** is a host-network
-listener, not a Kubernetes `NodePort`, so Bambuddy is reachable from the LAN
-only through the IP of the node the pod is currently scheduled to. This is
-intentional: the first setup should be reachable from a workstation on the same
-network before external routing is enabled.
+## Deployment profile
 
-> Note: port 8000 is not guaranteed free on the host just because no other
-> `home` app uses `hostNetwork`. A process on the node or a pod in another
-> namespace can bind the port and collide. If Bambuddy fails to start, check
-> which node the pod is scheduled to and verify nothing else is listening on
-> 8000 there.
+Single worker pinned by hostname, direct host sockets. No LoadBalancer or
+Ingress for the queues and no proxy in front.
 
-Because a ClusterIP Service is still generated for inward routing, you can use
-port-forwarding as a convenience:
+- `replicas`: 1 (single writer, SQLite; do not scale horizontally)
+- `strategy`: Recreate
+- `hostNetwork: true`, `dnsPolicy: ClusterFirstWithHostNet`
+- Pod **pinned by hostname** to `talos10014`
+  (`controllers.<name>.pod.nodeSelector["kubernetes.io/hostname"]` in
+  [`app/helmrelease.yaml`](./app/helmrelease.yaml)); the queue addresses do
+  **not** float.
+- Virtual printers bind **directly** to their alias IPs, so no port mapping, no
+  LoadBalancer/Ingress, and no `VIRTUAL_PRINTER_ADVERTISE_ADDRESS` /
+  `VIRTUAL_PRINTER_PASV_ADDRESS` override (those only bridge NAT).
+
+### Container image
+
+`ghcr.io/maziggy/bambuddy:daily@sha256:79c9f9821c40bde046a4b33e98bd534a05b68ea8b324a1549ee500c59308e9f7`
+
+This matches the **Dec 3 GitHub release `v1.3.3b1-daily.20261203`**
+(<https://github.com/maziggy/bambuddy/releases/tag/v1.3.3b1-daily.20261203>);
+runtime is `1.3.3b1`. The `-daily.20261203` suffix is a Git/date tag only; do
+not use the bare `daily` tag - it moves, the digest is the identity.
+
+Virtual printer reference:
+<https://wiki.bambuddy.cool/features/virtual-printer/> and
+<https://wiki.bambuddy.cool/features/print-queue/>.
+
+## Site addressing
+
+Worker `talos10014` is a Talos VM on routed **VLAN 100**:
+- Primary IP: `10.0.100.14/22` (the Kubernetes node IP)
+- IPv6 (interface, not used by the queues): `fdca:fe37:11aa:a100::14/64`
+
+Two **interface aliases** on the same interface for the virtual printers (see
+[`../../../../talos/talconfig.yaml`](../../../../talos/talconfig.yaml)):
+
+| Alias | VP name | Printer model |
+| --- | --- | --- |
+| `10.0.103.20/32` | H3C Queue | Bambu Lab H3C |
+| `10.0.103.21/32` | A1 Queue | Bambu Lab A1 |
+
+Both aliases are **inside the VLAN subnet** (`10.0.100.0/22` spans
+`10.0.100.0` - `10.0.103.255`) but **outside the Cilium LB-IPAM pool**
+(`10.0.100.10` - `10.0.100.254`, plus `10.0.101.x` / `10.0.102.x`; see
+[`../../../apps/kube-system/cilium/app/networks.yaml`](../../../apps/kube-system/cilium/app/networks.yaml)).
+Cilium never assigns them to a Service or Gateway; they exist on the node only.
+
+Because the aliases fall inside the `/22`, the kubelet node IP must never be an
+alias. This is enforced by the **global** kubelet patch
+[`../../../../talos/patches/global/machine-kubelet.yaml`](../../../../talos/patches/global/machine-kubelet.yaml),
+which keeps `10.0.100.0/22` in `nodeIP.validSubnets` and adds a **negative
+match** `!10.0.103.20/31` (a `/31` excludes both aliases in the one rule;
+negative matches must come last). There is **no worker-specific patch** - the
+rule is global and only excludes that pair, so control-plane and other node
+addresses are unaffected. Verify the generated config **before and after**
+applying the node config (see the runbook) so kubelet keeps selecting
+`10.0.100.14` and never an alias.
+
+`hostNetwork` makes the ClusterIP Service endpoint the pod IP = node IP; after
+Flux reconciles it must be **`10.0.100.14:8000`**. Port-forwarding also works:
 
 ```sh
 kubectl -n home port-forward svc/bambuddy 8000:8000
 ```
 
-Then open <http://localhost:8000>.
+Slicers and printers reach the aliases directly over **direct routing**; do not
+DNAT or reverse-proxy them. Reachability depends on the **client's subnet
+routing to `10.0.103.20` / `10.0.103.21` on VLAN 100** - a VLAN-routing concern,
+not something to assume just because a host is on the same LAN.
 
-## First-run setup (safe setup)
+## Management access, route, and ports
 
-Because the app binds directly to the host network on port **8000**, the
-external `HTTPRoute` is **not** an access-control boundary: the app is still
-reachable from outside the cluster, and the `cluster-ip` for the Service is only
-inward-facing. Before first deployment/setup, restrict inbound TCP **8000** on
-**every** eligible Kubernetes node to trusted management sources (e.g. via a
-firewall or node security group), so the unauthenticated first-run instance is
-not exposed to the wider LAN. Then:
+- The external HTTPS `HTTPRoute` is **unchanged**: `route.app.enabled` is on by
+  default, publishing `bambuddy.${SECRET_DOMAIN}` via the `kube-system` external
+  gateway. For a **fresh, unauthenticated** first run, temporarily set
+  `route.app.enabled: false` in
+  [`app/helmrelease.yaml`](./app/helmrelease.yaml) until auth is configured,
+  then re-enable. Do not change any other route setting.
+- Direct TCP **8000** (web UI) is a **wildcard host-network IPv4** listener
+  (`PORT=8000`), reachable at `http://10.0.100.14:8000`,
+  `http://10.0.103.20:8000`, `http://10.0.103.21:8000`. If the app also listens
+  on IPv6, restrict that too. Restrict inbound 8000 to trusted management
+  sources before first setup, keeping the kubelet probes (`GET /health`) and
+  the Gateway path reachable.
+- The Bambuddy **dashboard** is reachable by permitted household users through
+  the **authenticated route**; that is separate from (and not equivalent to)
+  the queue **socket** exposure, which is direct TCP to the VP ports below and
+  must be restricted on its own.
 
-1. Reach the UI via the port-forward above (or directly via
-   `http://<node-ip>:8000`).
-2. In the Bambuddy UI, set up an admin account / enable authentication.
-3. Add your printers manually and enter their credentials (IP, serial, access
-   code, etc.). These are stored in Bambuddy's own database, not in Kubernetes
-   Secrets.
-4. Verify authentication is active and that the app rejects unauthenticated
-   access (loading it through the route/browser should require a login, not leak
-   data).
+Each VP binds a dedicated alias IP and runs independent services (FTP, MQTT,
+Bind). The ports below are on each alias IP and must be reachable only from
+authorized household devices:
 
-### Route status and safe first run
+| Port | Proto | Purpose |
+| --- | --- | --- |
+| `3000`, `3002` | TCP | Bind/detect handshake (required in all modes; slicer versions differ) |
+| `8883` | TCP/TLS | MQTT printer communication |
+| `6000` | TCP/TLS | File transfer tunnel |
+| `990` | TCP/TLS | FTPS (privileged port) |
+| Per-VP slice (see below) | TCP | Passive FTPS data |
+| `322` | TCP/TLS | RTSP camera - only if a virtual camera / target mirror is used |
 
-The external `HTTPRoute` (`route.app.enabled`) is **enabled** by default, so
-Flux publishes `bambuddy.${SECRET_DOMAIN}` over HTTPS through the external
-`kube-system` gateway (exactly like the `actual` app). Authentication must be
-configured before the app is exposed this way. If you deploy before completing
-the setup above, safely disable the route until authentication is configured:
-temporarily set `route.app.enabled` to `false` in
-[`app/helmrelease.yaml`](./app/helmrelease.yaml), then set it back to `true`
-once authentication is active.
+Notes:
 
-No Kubernetes Secret is required for this release: all credentials are provided
-through the Bambuddy UI.
+- **Passive range is assigned by the VP's database ID, not its name.** The first
+  two VPs ever assigned IDs 1 and 2 get `50000-50009` and `50010-50019`; later
+  or recreated VPs can shift. Up to `50000-50999` (100 ten-port slices) exists.
+  Open only the actual ten-port range per alias from authorized clients, and
+  set that rule **after** each VP is saved/enabled. Confirm the real range from
+  `kubectl -n home logs deploy/bambuddy` - an `FTP passive data port range:`
+  line appears next to `[H3C Queue]` / `[A1 Queue]`; re-check after a recreate.
+- No **UDP 2021** / SSDP relay is needed: the queues are added manually by IP,
+  so discovery is not required.
+- Port 990 is privileged. The entrypoint starts as **root** and uses **gosu** to
+  drop to the runtime user; the **Python binary carries the
+  `cap_net_bind_service` file capability**, so the VPs can bind 990 after
+  dropping privileges. No extra `securityContext` / `capAdd` is needed.
+- **No Guest/WAN** sources. A router ACL is not sufficient for same-VLAN peers,
+  so enforce the allow-list at the host, hypervisor, or switch boundary.
+
+## Deployment / upgrade runbook
+
+Single-node host-network app; the web UI and both queues live on `talos10014`.
+The rollout is enforced by Flux once the config is in Git - these are checks to
+perform and verify, not a claim the rollout already happened.
+
+### 1. Back up `/app/data` first
+
+`/app/data` holds the SQLite DB, print history, and the virtual-printer CA. Take
+a consistent, **stopped** backup before changing the image, node placement, or
+queue config:
+
+1. Optionally **pause Helm reconciliation** (`flux suspend helmrelease -n home
+   bambuddy`) so Flux does not fight you.
+2. Scale to 0 and **wait until the pod fully terminates** before copying.
+3. Copy `/app/data` - including SQLite files **and** `virtual_printer/certs/`
+   (`bbl_ca.crt` **and** `bbl_ca.key`). Keep the backup **offline**, separate
+   from the PVC.
+4. Restore the replica count and resume (`flux resume helmrelease -n home
+   bambuddy`).
+
+### 2. Pre-flight checks
+
+- Reserve/check both queue addresses (`10.0.103.20`, `10.0.103.21`) against
+  DHCP, static leases, and ARP; they must be unused.
+- VM / switch IP filtering must allow the alias IPs as frame sources.
+- Direct routing to the aliases (no NAT) must work for the intended client
+  subnets.
+- Firewall allows the queue ports above from authorized household devices to
+  both aliases. No Guest/WAN, no UDP 2021.
+- Node `Ready`, `kubernetes.io/hostname` matches `talos10014`, no other
+  process/pod listening on the queue ports (including low port 990).
+- CephFS `bambuddy-data` PV still mounted/usable (see Storage).
+
+### 3. Generate, validate, apply Talos config
+
+> **Talhelper note:** generate with the repository-pinned Talhelper `3.1.17`
+> (via mise); the older `3.0.29` rejects the target Talos 1.13. The updated
+> strategic-merge controller patch
+> [`../../../../talos/patches/controller/admission-controller-patch.yaml`](../../../../talos/patches/controller/admission-controller-patch.yaml)
+> preserves the existing `admissionControl` removal and works with multi-document
+> configs. Talhelper 3.1.17 may warn about Talos `v1.13.10`; apply only if
+> generation exits successfully and the checks below pass.
+
+```sh
+task talos:generate-config
+```
+
+Before applying, **validate the generated machine config**: confirm the kubelet
+`nodeIP.validSubnets` still includes `10.0.100.0/22` (so `10.0.100.14` remains a
+valid node IP) and that the negative rule excludes both queue aliases; confirm
+both alias addresses are present.
+
+Only after generation and validation succeed, apply to the worker:
+
+```sh
+task talos:apply-node IP=10.0.100.14
+```
+
+After applying, verify on the live node (the resource alias for
+`network.AddressStatus` is `addresses`, so `talosctl get
+addresses` is valid):
+
+```sh
+talosctl --nodes 10.0.100.14 get addresses
+kubectl get node talos10014 -o jsonpath='{.status.addresses}'
+```
+
+The first should list `10.0.100.14/22`, `10.0.103.20/32`, `10.0.103.21/32`; the
+node `InternalIP` must remain `10.0.100.14`. Manually confirm routing to both
+aliases and that the VM MAC is unchanged.
+
+### 4. Reconcile and verify
+
+The Flux `Kustomization` namespace is `home` (see [`./ks.yaml`](./ks.yaml)):
+
+```sh
+flux -n home reconcile kustomization bambuddy --with-source
+kubectl -n home get deploy,rs,pod -o wide
+kubectl -n home get svc bambuddy -o jsonpath='{.spec.clusterIP}:{.spec.ports[0].port}'
+kubectl -n home get endpoints bambuddy
+```
+
+Confirm the pinned image and deployment are Ready, the pod is on `talos10014`,
+and the endpoint is `10.0.100.14:8000`. Ready requires the readiness probe on
+`/health` to pass - a listener on 8000 that is not the app's `/health` would
+pass a TCP check but not this probe.
+
+## Per-queue setup (Bambuddy UI)
+
+Configure the two VPs in the authenticated UI (not in Kubernetes). All of this
+lives in persisted app data; no credentials are committed and nothing is
+preseeded.
+
+Sign in as admin, go to **Settings > Virtual Printer**, click **Add Virtual
+Printer**, and set the exact labels from the Dec 3 source:
+
+| Field (UI label) | H3C Queue | A1 Queue |
+| --- | --- | --- |
+| `Name` | `H3C Queue` | `A1 Queue` |
+| `Mode` | `Queue` | `Queue` |
+| `Printer Model` | `H3C` (N10) | `A1` (N2S) |
+| `Target Printer` | `Any available H3C` | `Any available A1` |
+| `Bind IP` | `10.0.103.20` | `10.0.103.21` |
+
+Select **Queue** mode (not Proxy, File Manager, or Review). Set **Auto-dispatch**
+off for the manual workflow: with it off an incoming job is queued as
+**unassigned** and nothing prints until a person starts it; match model, nozzle,
+and AMS before starting. If you later enable auto-dispatch it follows the
+model-matched scheduler, so verify end-to-end before enabling.
+
+**Any available H3C** / **Any available A1** is the default, no-fixed-target
+option. Keep it selected so jobs are model-matched, not tied to one device.
+
+Set **distinct access codes** (exactly 8 chars) or authorized personal slicer
+codes. **Share the public CA** via a trusted page/source (Connect slicer page or
+admin file), share each code **privately**, never share the CA **private key**.
+
+Set all of the above **before** enabling the VP, then toggle **Enabled last** -
+a VP with no bind IP will not start. The card's **stethoscope button** runs the
+built-in diagnostic (services running, bind IP live, ports 990/8883/3002
+listening, TLS chain present).
+
+Point users at [`SLICER-SETUP.md`](./SLICER-SETUP.md) for slicer-side steps (CA
+install, add by IP, match model, use Send not Print).
+
+## Smoke test
+
+Test from an actual routed household device, not the node:
+
+- `nc -zv 10.0.103.20 3000` / `3002` (repeat for `10.0.103.21`) only proves a
+  TCP listener exists; a real **pair + upload** confirms the TLS handshake and
+  file transfer end-to-end.
+- Upload a small print to each queue and confirm it lands in the Print Queue as
+  **unassigned** - a successful upload is not a print.
+- Check logs, `/health`, and the VP diagnostic. Triage credential, ACL, TLS, or
+  passive-port issues (the actual ten-port range).
+- Verify **denied sources** are rejected.
+- These tests must not start a print: with auto-dispatch off, confirm nothing is
+  printing.
+
+## Single-node outage and rollback
+
+Both queues and the aliases are pinned to `talos10014`; if the node is down the
+web UI and queues are unavailable (the ClusterIP Service has no other endpoint).
+This is expected for a single-replica host-network app.
+
+For rollback, do **not** assume an image-only downgrade is safe. The data lives
+on CephFS and the SQLite schema/CA may differ between versions. Restore from
+the **offline backup** (including the CA key) and then roll the image back.
 
 ## Storage
 
@@ -74,9 +291,8 @@ All application state (including the SQLite database and print job history)
 lives in `/app/data`, backed by the `bambuddy-data` PVC. This is the only data
 you need to back up.
 
-- The PVC/PV pair is defined in
-  [`app/pv-ceph.yaml`](./app/pv-ceph.yaml) following the `actual` app's CephFS
-  static-PV pattern.
+- The PVC/PV pair is defined in [`app/pv-ceph.yaml`](./app/pv-ceph.yaml)
+  following the `actual` app's CephFS static-PV pattern.
 - Capacity is **10Gi** (the requested/declared capacity of the PVC/PV). This is
   not an enforced CephFS quota: the filesystem can grow past 10Gi. Monitor
   usage; Bambuddy stores per-printer history and can grow with many jobs, and
@@ -116,8 +332,11 @@ backups.
 
 ## Expected state
 
-- `replicas`: 1 (single writer, SQLite; do not scale horizontally)
-- `strategy`: Recreate
-- Container image pinned to `ghcr.io/maziggy/bambuddy:1.3.2`
-  (`pullPolicy: IfNotPresent`); the entrypoint is left as the image default
-  (it chowns then drops privileges, so no custom `runAs` override is needed).
+On success: the deploy is `Ready`, the pod is on `talos10014`, the Service
+endpoint is `10.0.100.14:8000`, and the image is the pinned digest (runtime
+`1.3.3b1`), with the entrypoint left as image default and no custom `runAs`.
+`replicas` / `strategy` / `hostNetwork` / hostname pinning are as in the
+Deployment profile; the node IP, queue aliases, and kubelet exclusion are as in
+Site addressing. No global ADVERTISE/PASV override, no LB/Ingress for the
+queues, and authentication must be enabled in the UI before the route exposes
+it.

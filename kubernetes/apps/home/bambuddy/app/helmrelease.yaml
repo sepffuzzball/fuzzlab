@@ -30,17 +30,23 @@ spec:
           reloader.stakater.com/auto: 'true'
 
         # Expose the container on the host network so the LAN can reach it
-        # directly on node port 8000. ClusterFirstWithHostNet keeps in-cluster
+        # directly on the TCP8000 host listener (not a NodePort) and the
+        # locally bound queue aliases. ClusterFirstWithHostNet keeps in-cluster
         # service discovery working while host networking is enabled.
+        # Pin the pod to the worker owning the two virtual printer addresses.
         pod:
           hostNetwork: true
           dnsPolicy: ClusterFirstWithHostNet
+          nodeSelector:
+            kubernetes.io/hostname: talos10014
 
         containers:
           app:
             image:
               repository: ghcr.io/maziggy/bambuddy
-              tag: 1.3.2
+              # upstream GitHub release v1.3.3b1-daily.20261203 publishes image
+              # to rolling :daily; pin Dec 3 digest for reproducibility.
+              tag: daily@sha256:79c9f9821c40bde046a4b33e98bd534a05b68ea8b324a1549ee500c59308e9f7
               pullPolicy: IfNotPresent
 
             env:
