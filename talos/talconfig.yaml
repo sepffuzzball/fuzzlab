@@ -88,8 +88,8 @@ nodes:
     talosImageURL: factory.talos.dev/installer/95d432d6bb450a67e801a6ae77c96a67e38820b62ba4159ae7e997e1695207f7
     controlPlane: false
     networkInterfaces:
-      - deviceSelector:
-          hardwareAddr: "bc:24:11:2e:c8:04"
+      # Direct stable interface name on this VM; avoids the generated ethSel0 LinkAlias
+      - interface: eth0
         dhcp: false
         addresses:
           - "10.0.100.14/22"

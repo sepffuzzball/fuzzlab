@@ -185,6 +185,15 @@ Before applying, **validate the generated machine config**: confirm the kubelet
 valid node IP) and that the negative rule excludes both queue aliases; confirm
 both alias addresses are present.
 
+The generated network config must publish exactly one `kind: LinkConfig` document
+named `eth0` (not `ethSel0`), carrying the primary `10.0.100.14/22`, both queue
+aliases (`10.0.103.20/32`, `10.0.103.21/32`), and the existing default-route
+gateway `10.0.100.1`; no `LinkAliasConfig` for `ethSel0` should be produced.
+This targets the directly verified live interface name on this VM. Before use,
+re-confirm the node interface name still matches (MAC `bc:24:11:2e:c8:04`); if the
+interface was renamed or a new device appeared, do not blindly apply - update the
+`interface` selector in `talconfig.yaml` first.
+
 Only after generation and validation succeed, apply to the worker:
 
 ```sh

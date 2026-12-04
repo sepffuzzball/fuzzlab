@@ -402,7 +402,7 @@
       "node_kind": "heading",
       "norm_label": "4. reconcile and verify",
       "source_file": "kubernetes/apps/home/bambuddy/README.md",
-      "source_location": "L207"
+      "source_location": "L216"
     },
     {
       "id": "kubernetes_apps_home_bambuddy_readme_app_data_persistent",
@@ -414,7 +414,7 @@
       "node_kind": "heading",
       "norm_label": "`/app/data` (persistent)",
       "source_file": "kubernetes/apps/home/bambuddy/README.md",
-      "source_location": "L288"
+      "source_location": "L297"
     },
     {
       "id": "kubernetes_apps_home_bambuddy_readme_app_logs_ephemeral",
@@ -426,7 +426,7 @@
       "node_kind": "heading",
       "norm_label": "`/app/logs` (ephemeral)",
       "source_file": "kubernetes/apps/home/bambuddy/README.md",
-      "source_location": "L327"
+      "source_location": "L336"
     },
     {
       "id": "kubernetes_apps_home_bambuddy_readme_bambuddy",
@@ -486,7 +486,7 @@
       "node_kind": "heading",
       "norm_label": "expected state",
       "source_file": "kubernetes/apps/home/bambuddy/README.md",
-      "source_location": "L333"
+      "source_location": "L342"
     },
     {
       "id": "kubernetes_apps_home_bambuddy_readme_management_access_route_and_ports",
@@ -510,7 +510,7 @@
       "node_kind": "heading",
       "norm_label": "per-queue setup (bambuddy ui)",
       "source_file": "kubernetes/apps/home/bambuddy/README.md",
-      "source_location": "L223"
+      "source_location": "L232"
     },
     {
       "id": "kubernetes_apps_home_bambuddy_readme_single_node_outage_and_rollback",
@@ -522,7 +522,7 @@
       "node_kind": "heading",
       "norm_label": "single-node outage and rollback",
       "source_file": "kubernetes/apps/home/bambuddy/README.md",
-      "source_location": "L276"
+      "source_location": "L285"
     },
     {
       "id": "kubernetes_apps_home_bambuddy_readme_site_addressing",
@@ -546,7 +546,7 @@
       "node_kind": "heading",
       "norm_label": "smoke test",
       "source_file": "kubernetes/apps/home/bambuddy/README.md",
-      "source_location": "L261"
+      "source_location": "L270"
     },
     {
       "id": "kubernetes_apps_home_bambuddy_readme_sqlite_on_cephfs",
@@ -558,7 +558,7 @@
       "node_kind": "heading",
       "norm_label": "sqlite on cephfs",
       "source_file": "kubernetes/apps/home/bambuddy/README.md",
-      "source_location": "L307"
+      "source_location": "L316"
     },
     {
       "id": "kubernetes_apps_home_bambuddy_readme_storage",
@@ -570,7 +570,7 @@
       "node_kind": "heading",
       "norm_label": "storage",
       "source_file": "kubernetes/apps/home/bambuddy/README.md",
-      "source_location": "L286"
+      "source_location": "L295"
     },
     {
       "id": "kubernetes_apps_home_bambuddy_slicer_setup",
@@ -5597,7 +5597,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "kubernetes/apps/home/bambuddy/README.md",
-      "source_location": "L307",
+      "source_location": "L316",
       "weight": 1.0
     },
     {
@@ -5630,7 +5630,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "kubernetes/apps/home/bambuddy/README.md",
-      "source_location": "L223",
+      "source_location": "L232",
       "weight": 1.0
     },
     {
@@ -5641,7 +5641,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "kubernetes/apps/home/bambuddy/README.md",
-      "source_location": "L261",
+      "source_location": "L270",
       "weight": 1.0
     },
     {
@@ -5652,7 +5652,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "kubernetes/apps/home/bambuddy/README.md",
-      "source_location": "L276",
+      "source_location": "L285",
       "weight": 1.0
     },
     {
@@ -5663,7 +5663,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "kubernetes/apps/home/bambuddy/README.md",
-      "source_location": "L286",
+      "source_location": "L295",
       "weight": 1.0
     },
     {
@@ -5674,7 +5674,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "kubernetes/apps/home/bambuddy/README.md",
-      "source_location": "L333",
+      "source_location": "L342",
       "weight": 1.0
     },
     {
@@ -5751,7 +5751,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "kubernetes/apps/home/bambuddy/README.md",
-      "source_location": "L207",
+      "source_location": "L216",
       "weight": 1.0
     },
     {
@@ -5762,7 +5762,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "kubernetes/apps/home/bambuddy/README.md",
-      "source_location": "L288",
+      "source_location": "L297",
       "weight": 1.0
     },
     {
@@ -5773,7 +5773,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "kubernetes/apps/home/bambuddy/README.md",
-      "source_location": "L327",
+      "source_location": "L336",
       "weight": 1.0
     },
     {
@@ -10972,5 +10972,5 @@
       "source_file": "kubernetes/apps/media/audiobookshelf/app/helmrelease.yaml"
     }
   ],
-  "built_at_commit": "281ecf40d3a1cca5b572d5600e36dbc688c98c05"
+  "built_at_commit": "3cf096ed98c2d827f498c81784bd30c7c74296bc"
 }
