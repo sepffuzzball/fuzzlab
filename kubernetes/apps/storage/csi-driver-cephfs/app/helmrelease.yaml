@@ -37,7 +37,7 @@ spec:
   chart:
     spec:
       chart: ceph-csi-cephfs
-      version: v3.15.1
+      version: v3.16.3
       sourceRef:
         kind: HelmRepository
         name: ceph-csi
