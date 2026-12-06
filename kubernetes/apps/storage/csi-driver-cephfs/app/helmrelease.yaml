@@ -16,6 +16,23 @@ spec:
                 path: /parameters/csi.storage.k8s.io~1controller-publish-secret-name
               - op: remove
                 path: /parameters/csi.storage.k8s.io~1controller-publish-secret-namespace
+
+          - target:
+              kind: ClusterRole
+              name: csi-driver-cephfs-ceph-csi-cephfs-provisioner
+            patch: |
+              - op: add
+                path: /rules/-
+                value:
+                  apiGroups:
+                    - storage.k8s.io
+                  resources:
+                    - volumeattachments
+                    - csinodes
+                  verbs:
+                    - get
+                    - list
+                    - watch
   interval: 30m
   chart:
     spec:
