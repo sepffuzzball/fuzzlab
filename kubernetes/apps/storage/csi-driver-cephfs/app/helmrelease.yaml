@@ -5,11 +5,22 @@ kind: HelmRelease
 metadata:
   name: csi-driver-cephfs
 spec:
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              kind: StorageClass
+              name: csi-cephfs-sc
+            patch: |
+              - op: remove
+                path: /parameters/csi.storage.k8s.io~1controller-publish-secret-name
+              - op: remove
+                path: /parameters/csi.storage.k8s.io~1controller-publish-secret-namespace
   interval: 30m
   chart:
     spec:
       chart: ceph-csi-cephfs
-      version: v3.14.0
+      version: v3.15.1
       sourceRef:
         kind: HelmRepository
         name: ceph-csi
@@ -25,6 +36,12 @@ spec:
   uninstall:
     keepHistory: false
   values:
+    provisioner:
+      attacher:
+        enabled: false
+      fencing: false
+    nodeplugin:
+      fencing: false
     csiConfig:
       - clusterID: ace7b6a4-115a-42f7-ba4f-32ceeb11e3c3
         monitors:
