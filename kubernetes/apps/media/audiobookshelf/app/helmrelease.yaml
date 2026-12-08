@@ -24,6 +24,7 @@ spec:
   values:
     controllers:
       abs:
+        replicas: 0  # scaled down while testing monstrobook
         pod:
           securityContext:
             runAsUser: ${PUID}
