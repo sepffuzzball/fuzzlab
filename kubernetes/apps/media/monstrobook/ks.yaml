@@ -29,7 +29,6 @@ spec:
     - name: csi-driver-smb
       namespace: storage
     - name: audiobookshelf
-      namespace: flux-system
   components:
   - ../../../../components/gatus/external
   postBuild:
