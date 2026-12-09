@@ -36,7 +36,7 @@ spec:
           main:
             image:
               repository: ghcr.io/home-operations/radarr
-              tag: 6.4.1.10545
+              tag: 7.1.0.10948
             env:
               TZ: ${TIMEZONE}
               RADARR__APP__INSTANCENAME: radarr

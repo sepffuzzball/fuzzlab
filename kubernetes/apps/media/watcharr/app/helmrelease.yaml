@@ -28,7 +28,7 @@ spec:
           main:
             image:
               repository: ghcr.io/sbondco/watcharr
-              tag: v3.0.1
+              tag: v4.5.1
             resources:
               requests:
                 cpu: 100m
