@@ -36,7 +36,7 @@ spec:
           main:
             image:
               repository: ghcr.io/home-operations/tautulli
-              tag: 2.16.1
+              tag: 2.19.2
             env:
               TZ: ${TIMEZONE}
               TAUTULLI_HTTP_BASE_URL: http://tautulli.${SECRET_DOMAIN_LOCAL}

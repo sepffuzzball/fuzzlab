@@ -28,7 +28,7 @@ spec:
           main:
             image:
               repository: simplexchat/xftp-server
-              tag: v7.0.1@sha256:69a7f95746bb3c094ac36154ee8e7a8f552b5d9231587b88e6699d089003d26b
+              tag: v7.1.0@sha256:9096b5b6ebb5542dab3bc9762682df21c8bf6143473c4ac9499320361c6e45b8
             env:
               ADDR: xftp.fuzzball.social
               QUOTA: "85gb"

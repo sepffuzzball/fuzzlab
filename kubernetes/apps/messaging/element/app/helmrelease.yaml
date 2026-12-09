@@ -25,7 +25,7 @@ spec:
           main:
             image:
               repository: docker.io/vectorim/element-web
-              tag: v1.12.27@sha256:7050130b263bbcf0e4ad8da875a2821cd89dc55b2f04e93aaa13f682d013019e
+              tag: v1.12.36@sha256:8812792403c7b9f94c0cd433bd2eb8dd9f1eb8a7908261aece71c1d5e2540561
             env:
               TZ: ${TIMEZONE}
             resources:

@@ -25,7 +25,7 @@ spec:
           main:
             image:
               repository: shlinkio/shlink
-              tag: "5.1.8"
+              tag: "5.1.9"
             envFrom:
               - secretRef:
                   name: shlink-db-secret

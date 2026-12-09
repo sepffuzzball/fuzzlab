@@ -30,7 +30,7 @@ spec:
           app:
             image:
               repository: owncloud/ocis
-              tag: 8.0.2
+              tag: 8.2.4
               pullPolicy: IfNotPresent
 
             probes:

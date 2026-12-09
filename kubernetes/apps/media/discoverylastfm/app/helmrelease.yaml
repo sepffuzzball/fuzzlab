@@ -35,7 +35,7 @@ spec:
           main:
             image:
               repository: mrrobotogit/discoverylastfm
-              tag: v2.1.0
+              tag: v2.1.3
             env:
               MUSIC_SERVICE: lidarr
               LIDARR_ROOT_FOLDER: /lcl/music

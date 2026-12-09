@@ -28,7 +28,7 @@ spec:
           main:
             image:
               repository: linuxserver/lazylibrarian
-              tag: version-5bb59dd1
+              tag: version-6329e8c3
             env:
               TZ: ${TIMEZONE}
               PUID: ${PUID}
