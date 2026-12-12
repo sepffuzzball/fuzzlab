@@ -44,9 +44,8 @@ spec:
           app:
             image:
               repository: ghcr.io/maziggy/bambuddy
-              # upstream GitHub release v1.3.3b1-daily.20261203 publishes image
-              # to rolling :daily; pin Dec 3 digest for reproducibility.
-              tag: daily@sha256:79c9f9821c40bde046a4b33e98bd534a05b68ea8b324a1549ee500c59308e9f7
+              # Pinned to upstream stable release v1.4.0; image tag 1.4.0, digest pinned.
+              tag: 1.4.0@sha256:8dfabc059864b353b277927d2cea31f10722b465d849857468e0ffa0f7f018e2
               pullPolicy: IfNotPresent
 
             env:
