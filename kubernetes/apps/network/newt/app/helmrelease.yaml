@@ -29,14 +29,27 @@ spec:
             env:
               MTU: 1420
               PANGOLIN_ENDPOINT: https://pangolin.${SECRET_DOMAIN_FBE}
+              USE_NATIVE_MAIN_INTERFACE: "true"
             envFrom:
               - secretRef:
                   name: ${APP}-secrets
+            securityContext:
+              capabilities:
+                add:
+                  - NET_ADMIN
+                  - NET_RAW
     service:
       app:
         ports:
           http:
             port: 80
+    persistence:
+      tun:
+        type: hostPath
+        hostPath: /dev/net/tun
+        hostPathType: CharDevice
+        globalMounts:
+          - path: /dev/net/tun
     serviceMonitor:
       app:
         endpoints:
