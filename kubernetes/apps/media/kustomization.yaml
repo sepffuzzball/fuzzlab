@@ -10,6 +10,7 @@ resources:
   - ./audiobookshelf/ks.yaml
   #- ./discoverylastfm/ks.yaml
   - ./lazylibrarian/ks.yaml
+  - ./lfg/ks.yaml
   - ./lidarr-pr/ks.yaml
   - ./monstrobook/ks.yaml
   #- ./jellyfin/ks.yaml
