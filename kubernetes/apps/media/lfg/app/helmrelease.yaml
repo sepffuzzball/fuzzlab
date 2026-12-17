@@ -40,6 +40,8 @@ spec:
             env:
               TZ: ${TIMEZONE}
               ABS_URL: https://abs.${SECRET_DOMAIN_FBE}
+              ABS_PUBLIC_URL: https://abs.${SECRET_DOMAIN_FBE}
+              LFG_PUBLIC_URL: https://lfg.${SECRET_DOMAIN_FBE}
               DATA_DIR: /data
               PORT: "3000"
               COOKIE_SECURE: "true"
