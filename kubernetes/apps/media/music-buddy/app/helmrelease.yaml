@@ -45,6 +45,7 @@ spec:
             env: &env
               TZ: ${TIMEZONE}
               PUBLIC_BASE_URL: https://musicbuddy.fuzzball.enterprises
+              TRUSTED_PROXY_IPS: 10.88.0.0/16
               DOWNLOADS_ENABLED: "true"
               LOG_FORMAT: json
               LIBRARY_PATH: /library
