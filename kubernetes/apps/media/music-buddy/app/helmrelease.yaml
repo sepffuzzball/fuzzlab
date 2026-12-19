@@ -1,0 +1,96 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: &app music-buddy
+  namespace: media
+spec:
+  interval: 30m
+  chartRef:
+    kind: OCIRepository
+    name: app-template
+  install:
+    remediation:
+      retries: 3
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      retries: 3
+  values:
+    controllers:
+      music-buddy:
+        replicas: 1
+        # demo mode keeps all state in memory; single replica
+        strategy: Recreate
+        pod:
+          securityContext:
+            runAsUser: ${PUID}
+            runAsGroup: ${PGID}
+            runAsNonRoot: true
+            fsGroup: ${PGID}
+            fsGroupChangePolicy: OnRootMismatch
+        containers:
+          app:
+            image:
+              repository: ghcr.io/sepffuzzball/musicbuddy
+              tag: 0.1.0
+            # DEMO_MODE: fake in-memory data for UI testing; set DATABASE_URL/APP_KEY and drop DEMO_MODE for real use
+            env:
+              TZ: ${TIMEZONE}
+              DEMO_MODE: "true"
+              DOWNLOADS_ENABLED: "false"
+              PUBLIC_BASE_URL: https://music-buddy.${SECRET_DOMAIN_FBE}
+              LOG_FORMAT: json
+            probes:
+              liveness: &probes
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /healthz
+                    port: 8080
+                  periodSeconds: 10
+                  timeoutSeconds: 5
+                  failureThreshold: 3
+              readiness: *probes
+              startup:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /healthz
+                    port: 8080
+                  periodSeconds: 5
+                  timeoutSeconds: 5
+                  failureThreshold: 30
+            securityContext:
+              allowPrivilegeEscalation: false
+              capabilities:
+                drop:
+                  - ALL
+            resources:
+              requests:
+                cpu: 50m
+                memory: 128Mi
+              limits:
+                memory: 512Mi
+    service:
+      main:
+        controller: music-buddy
+        type: ClusterIP
+        ports:
+          http:
+            port: 8080
+    persistence:
+      tmp:
+        type: emptyDir
+        globalMounts:
+          - path: /tmp
+      library:
+        type: emptyDir
+        globalMounts:
+          - path: /library
+      staging:
+        type: emptyDir
+        globalMounts:
+          - path: /staging

@@ -13,6 +13,7 @@ resources:
   - ./lfg/ks.yaml
   - ./lidarr-pr/ks.yaml
   - ./monstrobook/ks.yaml
+  - ./music-buddy/ks.yaml
   #- ./jellyfin/ks.yaml
   - ./overseerr/ks.yaml
   - ./plex/ks.yaml
