@@ -1,0 +1,49 @@
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: music-buddy-library
+  namespace: media
+spec:
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 1024Gi
+  storageClassName: lcl-music-sc
+  volumeMode: Filesystem
+  volumeName: music-buddy-library-pv
+
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: music-buddy-library-pv
+spec:
+  storageClassName: lcl-music-sc
+  claimRef:
+    name: music-buddy-library
+    namespace: media
+  capacity:
+    storage: 1024Gi
+  volumeMode: Filesystem
+  accessModes:
+    - ReadWriteMany
+  persistentVolumeReclaimPolicy: Retain
+  # Private client ownership mapping on the same music share.
+  mountOptions:
+    - uid=1100
+    - gid=1100
+    - forceuid
+    - forcegid
+    - noserverino
+    - dir_mode=0775
+    - file_mode=0664
+  csi:
+    driver: smb.csi.k8s.io
+    volumeHandle: music-buddy-library
+    volumeAttributes:
+      source: //10.0.2.20/music
+    nodeStageSecretRef:
+      name: smb-secrets
+      namespace: storage
