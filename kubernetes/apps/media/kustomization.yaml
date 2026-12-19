@@ -11,7 +11,7 @@ resources:
   #- ./discoverylastfm/ks.yaml
   - ./lazylibrarian/ks.yaml
   - ./lfg/ks.yaml
-  - ./lidarr-pr/ks.yaml
+  #- ./lidarr-pr/ks.yaml
   - ./monstrobook/ks.yaml
   - ./music-buddy/ks.yaml
   #- ./jellyfin/ks.yaml

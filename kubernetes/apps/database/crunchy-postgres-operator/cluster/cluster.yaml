@@ -121,6 +121,10 @@ spec:
       databases:
         - model-hotel
       password: *password
+    - name: music-buddy
+      databases:
+        - music-buddy
+      password: *password
     - name: n8n
       databases:
         - n8n

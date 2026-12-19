@@ -13,6 +13,13 @@ spec:
     provider: sops
     secretRef:
       name: sops-age
+  dependsOn:
+    - name: csi-driver-cephfs
+      namespace: storage
+    - name: csi-driver-smb
+      namespace: storage
+    - name: crunchy-postgres-operator
+      namespace: database
   path: ./kubernetes/apps/media/music-buddy/app
   prune: true
   sourceRef:
@@ -32,3 +39,5 @@ spec:
     substitute:
       APP: *app
       NS: *ns
+      DB_NAME: *app
+      DB_USER: *app

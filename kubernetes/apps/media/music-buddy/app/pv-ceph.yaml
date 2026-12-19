@@ -1,0 +1,140 @@
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: music-buddy-config
+spec:
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 2Gi
+  storageClassName: csi-cephfs-sc
+  volumeName: music-buddy-config-pv
+
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: music-buddy-config-pv
+spec:
+  storageClassName: csi-cephfs-sc
+  claimRef:
+    name: music-buddy-config
+    namespace: media
+  capacity:
+    storage: 2Gi
+  volumeMode: Filesystem
+  accessModes:
+    - ReadWriteMany
+  persistentVolumeReclaimPolicy: Retain
+  csi:
+    driver: cephfs.csi.ceph.com
+    nodeStageSecretRef:
+      # node stage secret name
+      name: csi-cephfs-secret
+      # node stage secret namespace where above secret is created
+      namespace: storage
+    volumeAttributes:
+      # Required options from storageclass parameters need to be added in volumeAttributes
+      "clusterID": "ace7b6a4-115a-42f7-ba4f-32ceeb11e3c3"
+      "fsName": "k8s-cephfs"
+      "staticVolume": "true"
+      "rootPath": /volumes/csi/k8s-media/musicbuddy/config
+    # volumeHandle can be anything, need not to be same
+    # as PV name or volume name. keeping same for brevity
+    volumeHandle: music-buddy-config
+
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: music-buddy-staging
+spec:
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 50Gi
+  storageClassName: csi-cephfs-sc
+  volumeName: music-buddy-staging-pv
+
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: music-buddy-staging-pv
+spec:
+  storageClassName: csi-cephfs-sc
+  claimRef:
+    name: music-buddy-staging
+    namespace: media
+  capacity:
+    storage: 50Gi
+  volumeMode: Filesystem
+  accessModes:
+    - ReadWriteMany
+  persistentVolumeReclaimPolicy: Retain
+  csi:
+    driver: cephfs.csi.ceph.com
+    nodeStageSecretRef:
+      # node stage secret name
+      name: csi-cephfs-secret
+      # node stage secret namespace where above secret is created
+      namespace: storage
+    volumeAttributes:
+      # Required options from storageclass parameters need to be added in volumeAttributes
+      "clusterID": "ace7b6a4-115a-42f7-ba4f-32ceeb11e3c3"
+      "fsName": "k8s-cephfs"
+      "staticVolume": "true"
+      "rootPath": /volumes/csi/k8s-media/musicbuddy/staging
+    # volumeHandle can be anything, need not to be same
+    # as PV name or volume name. keeping same for brevity
+    volumeHandle: music-buddy-staging
+
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: music-buddy-tmp
+spec:
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: csi-cephfs-sc
+  volumeName: music-buddy-tmp-pv
+
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: music-buddy-tmp-pv
+spec:
+  storageClassName: csi-cephfs-sc
+  claimRef:
+    name: music-buddy-tmp
+    namespace: media
+  capacity:
+    storage: 10Gi
+  volumeMode: Filesystem
+  accessModes:
+    - ReadWriteMany
+  persistentVolumeReclaimPolicy: Retain
+  csi:
+    driver: cephfs.csi.ceph.com
+    nodeStageSecretRef:
+      # node stage secret name
+      name: csi-cephfs-secret
+      # node stage secret namespace where above secret is created
+      namespace: storage
+    volumeAttributes:
+      # Required options from storageclass parameters need to be added in volumeAttributes
+      "clusterID": "ace7b6a4-115a-42f7-ba4f-32ceeb11e3c3"
+      "fsName": "k8s-cephfs"
+      "staticVolume": "true"
+      "rootPath": /volumes/csi/k8s-media/musicbuddy/tmp
+    # volumeHandle can be anything, need not to be same
+    # as PV name or volume name. keeping same for brevity
+    volumeHandle: music-buddy-tmp
