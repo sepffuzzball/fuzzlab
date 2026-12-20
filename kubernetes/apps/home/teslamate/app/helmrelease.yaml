@@ -13,13 +13,17 @@ spec:
     remediation:
       retries: 5
   upgrade:
+    timeout: 30m
     cleanupOnFail: true
     remediation:
-      retries: 3
+      retries: 0
+      remediateLastFailure: false # Automatic image rollback cannot undo database migrations.
 
   values:
     controllers:
       teslamate:
+        replicas: 1
+        strategy: Recreate
         annotations:
           reloader.stakater.com/auto: "true"
 
@@ -27,7 +31,7 @@ spec:
           main:
             image:
               repository: teslamate/teslamate
-              tag: 1.33.0
+              tag: 4.5.0
             env:
               TZ: ${TZ}
               DISABLE_MQTT: "false"
@@ -37,6 +41,16 @@ spec:
                 name: ${APP}-secrets
             - secretRef:
                 name: ${APP}-db-secret
+            probes:
+              readiness:
+                enabled: true
+                custom: true
+                spec:
+                  tcpSocket:
+                    port: 4000
+                  periodSeconds: 10
+                  timeoutSeconds: 3
+                  failureThreshold: 3
             resources:
               requests:
                 memory: 250Mi
