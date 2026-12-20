@@ -36,7 +36,7 @@ spec:
           main:
             image:
               repository: ghcr.io/ppoloskov/monstrobook
-              tag: latest
+              tag: 1.1.0
               pullPolicy: Always
             env:
               TZ: ${TIMEZONE}
