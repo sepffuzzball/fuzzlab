@@ -45,7 +45,7 @@ spec:
             image:
               repository: ghcr.io/maziggy/bambuddy
               # Pinned to upstream stable release v1.4.0; image tag 1.4.0, digest pinned.
-              tag: 1.4.0@sha256:8dfabc059864b353b277927d2cea31f10722b465d849857468e0ffa0f7f018e2
+              tag: 1.4.1
               pullPolicy: IfNotPresent
 
             env:
